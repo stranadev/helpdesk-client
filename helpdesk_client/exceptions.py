@@ -1,9 +1,7 @@
+import json
 from contextlib import suppress
 from functools import cached_property
 from typing import Any
-
-import orjson
-from orjson import JSONDecodeError
 
 
 class HelpdeskClientError(Exception):
@@ -22,8 +20,8 @@ class HelpdeskClientError(Exception):
         if not self.response_data:
             return None
 
-        with suppress(JSONDecodeError):
-            return orjson.loads(self.response_data)  # type: ignore[no-any-return]
+        with suppress(json.JSONDecodeError):
+            return json.loads(self.response_data)  # type: ignore[no-any-return]
 
         return None
 
